@@ -1,0 +1,59 @@
+# ==========================================
+# Configuración de la API Legal REST
+# Autor: Carlos Cartagena Álvarez
+# ==========================================
+
+spring:
+  application:
+    name: legal-api
+
+  # Configuración de Base de Datos MySQL
+  datasource:
+    url: jdbc:mysql://localhost:3306/legal_db?useSSL=false&serverTimezone=America/La_Paz&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  # Configuración JPA/Hibernate
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+
+# Configuración del Servidor
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+# Configuración JWT
+application:
+  security:
+    jwt:
+      secret-key: Y2FybG9zY2FydGFnZW5hYWx2YXJlei1sZWdhbC1hcGktc2VjcmV0LWtleS0yMDI0LXVtc2EtdWFi
+      expiration: 86400000 # 24 horas en milisegundos
+      refresh-token:
+        expiration: 604800000 # 7 días en milisegundos
+
+# Configuración Swagger/OpenAPI
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+    enabled: true
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+    operationsSorter: method
+    tagsSorter: alpha
+
+# Logging
+logging:
+  level:
+    com.carloscartagena.legalapi: DEBUG
+    org.springframework.security: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
